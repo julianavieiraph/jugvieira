@@ -117,6 +117,9 @@ section{padding:clamp(72px,9vw,120px) 0}
 .card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--deep);border:1px solid var(--line)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .card:hover img{transform:scale(1.04)}
+.card .thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease,transform .5s ease;pointer-events:none}
+.card .thumb video.on{opacity:1}
+.card:hover .thumb video{transform:scale(1.04)}
 .card .play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(246,236,233,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
 .card .play::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .card .count{position:absolute;right:12px;top:12px;background:rgba(36,12,14,.6);color:var(--text);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
@@ -190,6 +193,7 @@ dialog::backdrop{background:rgba(20,5,7,.72);backdrop-filter:blur(6px)}
 .slide.h{width:min(720px,80vw);aspect-ratio:16/9}
 .slide.active{transform:scale(1);opacity:1}
 .slide iframe{border:0;width:100%;height:100%;display:block}
+.slide video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
 .slide .hit{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
 .slide.active .hit{display:none}
 .pnav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(246,236,233,.14);backdrop-filter:blur(10px);color:var(--text);font-size:26px;line-height:1;cursor:pointer}
@@ -249,6 +253,9 @@ header.scrolled{background:rgba(36,12,14,.62)}
 }
 .filters button[aria-pressed="true"],.filters button[aria-pressed="true"]:hover{background:var(--text);border-color:var(--text);color:var(--deep)}
 </style>
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -378,22 +385,23 @@ const WHATSAPP = "5513997856320"; // DDI + DDD + número, só dígitos. Ex.: 551
 
 const CDN = "https://mir-s3-cdn-cf.behance.net/projects/max_808/";
 const BE = "https://www.behance.net/gallery/";
+const VID = "videos/"; // prévias em videos/preview, completos em videos/full
 const PROJECTS = [
-  {cat:"short", title:{pt:"Reels Dólar", en:"Dollar Reels"}, client:"Vivace Investimentos", img:"ca08b0258901747.Y3JvcCwxNjE2LDEyNjQsMCww.jpg", url:"258901747/Reels-Dolar-Vivace-Investimentos", vids:["63K_U3vS_ZD"], v:true},
-  {cat:"short", title:{pt:"Campanha de Aniversário", en:"Anniversary campaign"}, client:"Piso Lessa", img:"b8b5e0258633815.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258633815/Reels-Promocoes-Piso-Lessa", vids:["UNiNsDLsgTZ"], v:true},
-  {cat:"inst", title:{pt:"53 anos", en:"53rd anniversary"}, client:"Jornal da Orla", img:"07d1fe258630613.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258630613/53-Anos-Jornal-da-Orla", vids:["92ipiwise4e"], v:true},
-  {cat:"edu", title:{pt:"Comece por aqui", en:"Start here"}, client:"Asimov Academy", img:"1b2676258630271.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258630271/Comece-por-aqui-Asimov-Academy", vids:["RznqbXNSGaM","59AjFfmFBtq"]},
-  {cat:"inst", title:{pt:"Prêmio Eletromídia", en:"Eletromídia Award"}, client:"Jornal da Orla", img:"997670258627759.Y3JvcCwxNjE2LDEyNjQsMCww.jpg", url:"258627759/Premio-Eletromidia-Jornal-da-Orla", vids:["FjBGwu2QT96"]},
-  {cat:"short", title:{pt:"Primeira consulta", en:"First appointment"}, client:"Dra. Maria Augusta", img:"bd580a258627119.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258627119/Primeira-consulta-Dra-Maria-Augusta", vids:["N656m8U2YCW"], v:true},
-  {cat:"inst", title:{pt:"Sempre Perto", en:"Sempre Perto campaign"}, client:"Plano Santa Saúde", img:"3aa3c2257420165.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"257420165/Sempre-Perto-Plano-Santa-Saude", vids:["2InX_cNRdrP"]},
-  {cat:"edu", title:{pt:"Onboarding", en:"Onboarding"}, client:"Asimov Academy", img:"1619bb253609707.Y3JvcCw4MDgsNjMyLDAsMA.png", url:"253609707/Onboarding-Asimov-Academy", vids:["NamdikzIviH"]},
-  {cat:"ads", title:{pt:"Product ADS", en:"Product ads"}, client:"Sallve", img:"e57a3c252837297.Y3JvcCwyMDQ4LDE2MDEsMCwyMjM.jpg", url:"252837297/ADS-Sallve", vids:["RYWw7xb6qjy","6UyMvI8Sgbc","JYbuwctQqC4","9fTHGvpEu65","HC_koaDp2KP"], v:true},
-  {cat:"ads", title:{pt:"Anúncio de conversão", en:"Conversion ad"}, client:"Analítica Educação", img:"e5a2bd246572049.Y3JvcCwzMzY3LDI2MzMsMCww.png", url:"246572049/Anuncio-Analitica-Educacao", vids:["DtvqjIQjH62"], v:true},
-  {cat:"inst", title:{pt:"30 anos", en:"30th anniversary"}, client:"OGMO Santos", img:"5fa5f6246282945.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg", url:"246282945/30-Anos-OGMO-Santos", vids:["VyQu3cFaa28"]},
-  {cat:"short", title:{pt:"Novidades na Piso Lessa", en:"What's new at Piso Lessa"}, client:"Piso Lessa", img:"ddc47c246281645.Y3JvcCwzMzY3LDI2MzMsMCww.png", url:"246281645/Reels-animados-Piso-Lessa", vids:["SiG2vx6sqPY","AaeF8C3uPma"], v:true},
-  {cat:"inst", title:{pt:"Inauguração", en:"Inauguration film"}, client:"Hospital Mont Serrat", img:"0b56bb246279683.Y3JvcCw3MTAsNTU1LDYyNywxOTE.jpg", url:"246279683/Inauguracao-Hospital-Mont-Serrat", vids:["Pa8383aLUzj"]},
+  {cat:"short", title:{pt:"Reels Dólar", en:"Dollar Reels"}, client:"Vivace Investimentos", img:"ca08b0258901747.Y3JvcCwxNjE2LDEyNjQsMCww.jpg", url:"258901747/Reels-Dolar-Vivace-Investimentos", vids:["63K_U3vS_ZD"], pv:"vivace_dolar", loc:["vivace_dolar"], v:true},
+  {cat:"short", title:{pt:"Campanha de Aniversário", en:"Anniversary campaign"}, client:"Piso Lessa", img:"b8b5e0258633815.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258633815/Reels-Promocoes-Piso-Lessa", vids:["UNiNsDLsgTZ"], pv:"pisolessa_aniversario", loc:["pisolessa_aniversario"], v:true},
+  {cat:"inst", title:{pt:"53 anos", en:"53rd anniversary"}, client:"Jornal da Orla", img:"07d1fe258630613.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258630613/53-Anos-Jornal-da-Orla", vids:["92ipiwise4e"], pv:"jornal_orla_53", loc:["jornal_orla_53"], v:true},
+  {cat:"edu", title:{pt:"Comece por aqui", en:"Start here"}, client:"Asimov Academy", img:"1b2676258630271.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258630271/Comece-por-aqui-Asimov-Academy", vids:["RznqbXNSGaM","59AjFfmFBtq"], pv:"asimov_comece"},
+  {cat:"inst", title:{pt:"Prêmio Eletromídia", en:"Eletromídia Award"}, client:"Jornal da Orla", img:"997670258627759.Y3JvcCwxNjE2LDEyNjQsMCww.jpg", url:"258627759/Premio-Eletromidia-Jornal-da-Orla", vids:["FjBGwu2QT96"], pv:"premio_eletromidia", loc:["premio_eletromidia"]},
+  {cat:"short", title:{pt:"Primeira consulta", en:"First appointment"}, client:"Dra. Maria Augusta", img:"bd580a258627119.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"258627119/Primeira-consulta-Dra-Maria-Augusta", vids:["N656m8U2YCW"], pv:"dra_maria_augusta", loc:["dra_maria_augusta"], v:true},
+  {cat:"inst", title:{pt:"Sempre Perto", en:"Sempre Perto campaign"}, client:"Plano Santa Saúde", img:"3aa3c2257420165.Y3JvcCwxNjE2LDEyNjQsMCww.png", url:"257420165/Sempre-Perto-Plano-Santa-Saude", vids:["2InX_cNRdrP"], pv:"sempre_perto", loc:["sempre_perto"]},
+  {cat:"edu", title:{pt:"Onboarding", en:"Onboarding"}, client:"Asimov Academy", img:"1619bb253609707.Y3JvcCw4MDgsNjMyLDAsMA.png", url:"253609707/Onboarding-Asimov-Academy", vids:["NamdikzIviH"], pv:"asimov_onboarding", loc:["asimov_onboarding"]},
+  {cat:"ads", title:{pt:"Product ADS", en:"Product ads"}, client:"Sallve", img:"e57a3c252837297.Y3JvcCwyMDQ4LDE2MDEsMCwyMjM.jpg", url:"252837297/ADS-Sallve", vids:["RYWw7xb6qjy","6UyMvI8Sgbc","JYbuwctQqC4","9fTHGvpEu65","HC_koaDp2KP"], pv:"sallve_5", loc:["sallve_1","sallve_2","sallve_3","sallve_4","sallve_5"], v:true},
+  {cat:"ads", title:{pt:"Anúncio de conversão", en:"Conversion ad"}, client:"Analítica Educação", img:"e5a2bd246572049.Y3JvcCwzMzY3LDI2MzMsMCww.png", url:"246572049/Anuncio-Analitica-Educacao", vids:["DtvqjIQjH62"], pv:"analitica", loc:["analitica"], v:true},
+  {cat:"inst", title:{pt:"30 anos", en:"30th anniversary"}, client:"OGMO Santos", img:"5fa5f6246282945.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg", url:"246282945/30-Anos-OGMO-Santos", vids:["VyQu3cFaa28"], pv:"ogmo_30anos", loc:["ogmo_30anos"]},
+  {cat:"short", title:{pt:"Novidades na Piso Lessa", en:"What's new at Piso Lessa"}, client:"Piso Lessa", img:"ddc47c246281645.Y3JvcCwzMzY3LDI2MzMsMCww.png", url:"246281645/Reels-animados-Piso-Lessa", vids:["SiG2vx6sqPY","AaeF8C3uPma"], pv:"pisolessa_animado", v:true},
+  {cat:"inst", title:{pt:"Inauguração", en:"Inauguration film"}, client:"Hospital Mont Serrat", img:"0b56bb246279683.Y3JvcCw3MTAsNTU1LDYyNywxOTE.jpg", url:"246279683/Inauguracao-Hospital-Mont-Serrat", vids:["Pa8383aLUzj"], pv:"mont_serrat", loc:["mont_serrat"]},
   {cat:"ads", title:{pt:"Divulgação de aplicativo", en:"App launch"}, client:"Ecopátio", img:"da0909233995129.Y3JvcCwxNzA2LDEzMzUsMCww.png", url:"233995129/Divulgacao-aplicativo-Ecopatio", vids:["A9hm43FN9tm"]},
-  {cat:"short", title:{pt:"Reels animados", en:"Animated Reels"}, client:"PORKS", img:"d5611a233994789.Y3JvcCwxNzA2LDEzMzUsMCww.png", url:"233994789/Reels-animados-PORKS", vids:["GHTbRrPBbyw","DuaQTXPikte"], v:true},
+  {cat:"short", title:{pt:"Reels animados", en:"Animated Reels"}, client:"PORKS", img:"d5611a233994789.Y3JvcCwxNzA2LDEzMzUsMCww.png", url:"233994789/Reels-animados-PORKS", vids:["GHTbRrPBbyw","DuaQTXPikte"], pv:"porks", v:true},
   {cat:"short", title:{pt:"Rennova", en:"Rennova"}, client:"Dra. Maria Augusta", img:"152553233918947.Y3JvcCwxNDIyLDExMTIsMCww.png", url:"233918947/Rennova-Dra-Maria-Augusta", vids:["NDmG5pGUMSF"], v:true},
   {cat:"ads", title:{pt:"Anúncio", en:"Ad"}, client:"Preditiva Analytics", img:"8099a3233918613.Y3JvcCwxNDIyLDExMTIsMCww.png", url:"233918613/Anuncio-Preditiva-Analytics", vids:["5t3jmG5Qt8A"]},
   {cat:"ads", title:{pt:"Combo da prevenção", en:"Prevention bundle"}, client:"Instituto ACAUSA", img:"e71c00233340199.Y3JvcCwxMzgwLDEwODAsMjczLDA.jpg", url:"233340199/Combo-da-prevencao-Instituto-ACAUSA", vids:["UXEgCN7WTmE"]},
@@ -461,7 +469,7 @@ function renderFilters(){
 let expanded = false;
 function cardHTML(p, i){ return `
     <button class="card" type="button" data-i="${i}" aria-label="${pick(p.title) + ", " + p.client}">
-      <div class="thumb"><img src="${CDN+p.img}" alt="" loading="lazy"><span class="play"></span>${p.vids.length>1?`<span class="count">${p.vids.length} ${T[lang].videos}</span>`:""}</div>
+      <div class="thumb"${p.pv?` data-pv="${p.pv}"`:""}><img src="${CDN+p.img}" alt="" loading="lazy"><span class="play"></span>${p.vids.length>1?`<span class="count">${p.vids.length} ${T[lang].videos}</span>`:""}</div>
       <span class="tag">${CATS[p.cat][lang]}</span>
       <h3>${pick(p.title)}</h3>
       <span class="client">${p.client}</span>
@@ -496,7 +504,9 @@ let cur = 0, curP = null;
 function go(k){
   const n = curP.vids.length; cur = Math.max(0, Math.min(n-1, k));
   const slides = [...$("#p-track").children];
-  slides.forEach((s,j) => { s.classList.toggle("active", j===cur); if (Math.abs(j-cur)<=1 && !s.querySelector("iframe")) s.insertAdjacentHTML("afterbegin", `<iframe src="${embed(curP.vids[j])}" title="${pick(curP.title)} ${j+1}" allow="autoplay; fullscreen"></iframe>`); });
+  slides.forEach((s,j) => { s.classList.toggle("active", j===cur); const local = curP.loc && curP.loc[j];
+    if (Math.abs(j-cur)<=1 && !s.querySelector("iframe,video")) s.insertAdjacentHTML("afterbegin", local ? `<video src="${VID}full/${local}.mp4" controls playsinline preload="metadata" title="${pick(curP.title)} ${j+1}"></video>` : `<iframe src="${embed(curP.vids[j])}" title="${pick(curP.title)} ${j+1}" allow="autoplay; fullscreen"></iframe>`);
+    const v = s.querySelector("video"); if (v) { if (j===cur) v.play().catch(()=>{}); else v.pause(); } });
   const s = slides[cur]; if (!s) return;
   $("#p-track").style.transform = `translateX(${$("#p-stage").clientWidth/2 - (s.offsetLeft + s.offsetWidth/2)}px)`;
   $("#p-dots").querySelectorAll("button").forEach((b,j) => b.setAttribute("aria-current", j===cur));
@@ -524,6 +534,24 @@ let tx = null;
 $("#p-stage").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
 $("#p-stage").addEventListener("touchend", e => { if (tx===null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d)>40) go(cur + (d<0?1:-1)); tx = null; });
 window.addEventListener("resize", () => { if ($("#player").open) go(cur); });
+
+/* Prévias em loop nos cards */
+const PV_OK = !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData);
+function pvVideo(t){
+  let v = t.querySelector("video");
+  if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline",""); v.preload = "auto"; v.src = VID + "preview/" + t.dataset.pv + ".mp4"; v.addEventListener("playing", () => v.classList.add("on")); t.querySelector("img").after(v); }
+  return v;
+}
+function pvPlay(t){ if (PV_OK && t && t.dataset.pv) pvVideo(t).play().catch(()=>{}); }
+function pvStop(t){ const v = t && t.querySelector("video"); if (v) { v.pause(); v.classList.remove("on"); } }
+if (matchMedia("(hover: hover)").matches) {
+  document.addEventListener("pointerover", e => { const t = e.target.closest(".card .thumb[data-pv]"); if (t && !t.contains(e.relatedTarget)) pvPlay(t); });
+  document.addEventListener("pointerout", e => { const t = e.target.closest(".card .thumb[data-pv]"); if (t && !t.contains(e.relatedTarget)) pvStop(t); });
+} else if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting ? pvPlay(x.target) : pvStop(x.target)), {threshold:.7});
+  const watch = () => document.querySelectorAll("#grid .card .thumb[data-pv]:not([data-io])").forEach(t => { t.dataset.io = 1; io.observe(t); });
+  new MutationObserver(watch).observe(document.body, {childList:true, subtree:true}); watch();
+}
 
 const logo = c => c.svg ? `<span class="logo svg">${c.svg}</span>` : c.img ? `<img class="logo${c.cls ? " " + c.cls : ""}" src="${c.img}" alt="${c.name}" decoding="async" onerror="this.outerHTML='<span>${c.name}</span>'">` : `<span>${c.name}</span>`;
 $("#marquee").innerHTML = [...CLIENTS, ...CLIENTS].map(logo).join("");
