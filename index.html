@@ -252,6 +252,8 @@ header.scrolled{background:rgba(36,12,14,.62)}
 .marquee span:hover{color:var(--text)}
 }
 .filters button[aria-pressed="true"],.filters button[aria-pressed="true"]:hover{background:var(--text);border-color:var(--text);color:var(--deep)}
+/* Degradê: 1ª dobra na cor original, escurece até a cor do contato (acompanha o Ver mais) */
+.grad{background:linear-gradient(180deg,rgba(36,12,14,0) 0%,var(--deep) 100%)}
 </style>
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -292,6 +294,7 @@ header.scrolled{background:rgba(36,12,14,.62)}
   </div>
   </div>
 
+  <div class="grad">
   <section id="trabalhos">
     <div class="wrap">
       <div class="sec-head">
@@ -320,7 +323,7 @@ header.scrolled{background:rgba(36,12,14,.62)}
             <span><img src="logos/t-pr.webp" alt="">Premiere Pro</span><span><img src="logos/t-ae.webp" alt="">After Effects</span><span><img src="logos/t-ps.webp" alt="">Photoshop</span><span><img src="logos/t-ai.webp" alt="">Illustrator</span><span><img src="logos/t-elevenlabs.webp" alt="">ElevenLabs</span><span><img src="logos/t-claude.webp" alt="">Claude</span>
           </div>
           <div class="stats">
-            <div class="stat"><b>6+</b><span data-i18n="stat1">anos editando profissionalmente</span></div>
+            <div class="stat"><b>10+</b><span data-i18n="stat1">anos editando</span></div>
             <div class="stat"><b>30+</b><span data-i18n="stat2">anúncios por lançamento</span></div>
             <div class="stat"><b>2</b><span data-i18n="stat3">graduações: Cinema e Design</span></div>
             <div class="stat"><b>TV</b><span data-i18n="stat4">trabalho exibido na Globo</span></div>
@@ -336,12 +339,14 @@ header.scrolled{background:rgba(36,12,14,.62)}
     </div>
   </section>
 
+  </div>
   <section class="contact" id="contato">
     <div class="wrap">
       <h2 data-i18n="contactTitle">Tem um projeto em mente?</h2>
       <p data-i18n="contactText">Vamos conversar.</p>
       <div class="ctas">
         <a class="btn primary wa-link" href="#" target="_blank" rel="noopener" data-i18n="ctaTalk">Falar no WhatsApp</a>
+        <a class="btn" href="mailto:julianavieiraph@gmail.com" data-i18n="ctaMail">Enviar e-mail</a>
         <a class="social" href="https://www.linkedin.com/in/jugvieira" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         <a class="social" href="https://www.behance.net/jugvieira" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a>
       </div>
@@ -354,6 +359,7 @@ header.scrolled{background:rgba(36,12,14,.62)}
     <span>© <span id="yr"></span> Juliana Vieira</span>
     <nav aria-label="Redes">
       <a href="https://www.linkedin.com/in/jugvieira" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:julianavieiraph@gmail.com">E-mail</a>
       <a href="https://www.behance.net/jugvieira" target="_blank" rel="noopener">Behance</a>
       <a href="#top" data-i18n="backTop">Voltar ao topo ↑</a>
     </nav>
@@ -424,8 +430,8 @@ const CLIENTS = [
   {name:"Hospital Mont Serrat", img:"logos/mont.webp"},{name:"Jornal da Orla", img:"logos/orla.webp", cls:"tall"},{name:"Piso Lessa", img:"logos/lessa.webp", cls:"md"},{name:"OGMO Santos", img:"logos/ogmo.webp", cls:"sq"},{name:"Analítica Educação", img:"logos/analitica.webp"},{name:"Dra. Maria Augusta", img:"logos/maria.webp", cls:"tall"},{name:"Ecoporto", img:"logos/ecoporto.webp", cls:"md"},{name:"EMBRAPS", img:"logos/embraps.webp", cls:"tall"},{name:"Preditiva.ai", img:"logos/preditiva.webp"},{name:"Santos Brasil", img:"logos/santosbrasil.webp"}
 ];
 const XP = [
-  {yr:"2026 – hoje", yrEn:"2026 – now", role:{pt:"Editora de Vídeo (Educacional)",en:"Video Editor (Education)"}, co:"Asimov Academy"},
-  {yr:"2025 – hoje", yrEn:"2025 – now", role:{pt:"Editora de Vídeo",en:"Video Editor"}, co:"Rev MKT"},
+  {yr:"2026", yrEn:"2026", role:{pt:"Editora de Vídeo (Educacional)",en:"Video Editor (Education)"}, co:"Asimov Academy"},
+  {yr:"2025 – 2026", yrEn:"2025 – 2026", role:{pt:"Editora de Vídeo",en:"Video Editor"}, co:"Rev MKT"},
   {yr:"2023 – 2024", yrEn:"2023 – 2024", role:{pt:"Editora de Vídeo (Performance e Lançamentos)",en:"Video Editor (Performance & Launches)"}, co:"O Novo Mercado"},
   {yr:"2022 – 2026", yrEn:"2022 – 2026", role:{pt:"Editora-chefe",en:"Lead Video Editor"}, co:"SRL Comunicação"},
   {yr:"2021 – 2022", yrEn:"2021 – 2022", role:{pt:"Editora de Vídeo",en:"Video Editor"}, co:"Mahara Digital"},
@@ -438,8 +444,8 @@ const OFFER = [
   {pt:["Aulas e cursos online","Cortes limpos, troca entre câmera e tela e ritmo que mantém o aluno até o fim."], en:["Online courses","Clean cuts, camera-to-screen switching and pacing that keeps students watching."]}
 ];
 const T = {
-  pt:{role:"editora de vídeo • motion designer",navWork:"Trabalhos",navAbout:"Sobre",navContact:"Contato",heroEyebrow:"Editora de vídeo e motion designer · Remoto",heroTitle:"Edição que prende. <em>Criativos que vendem.</em>",heroText:"Anúncios, UGC, Reels, institucionais e cursos online, com mais de 6 anos no marketing de resposta direta e mais de 30 anúncios editados por lançamento.",ctaWork:"Ver trabalhos",ctaTalk:"Falar no WhatsApp",workEyebrow:"Portfólio",workTitle:"Portfólio",aboutEyebrow:"Sobre",aboutLead:"Formada em Cinema e Audiovisual e em Design Gráfico, edito desde 2016.",about1:"Passei pelos maiores lançamentos de infoprodutos do país, editando anúncios, CPLs e vídeos de vendas para O Novo Mercado e especialistas como Ícaro de Carvalho, Pedro Sobral e Camile Just.",about2:"Hoje, edito cursos na Asimov Academy, realizo conteúdos para marcas e agências, editando desde Reels até propostas institucionais, com trabalhos exibidos inclusive na TV Globo.",about3:"Uso ferramentas de IA ao longo do processo visando entregar com agilidade e volume, mas sem abrir mão do ritmo, narrativa e identidade única de cada marca.",stat1:"anos editando profissionalmente",stat2:"anúncios por lançamento",stat3:"graduações: Cinema e Design",stat4:"trabalho exibido na Globo",xpTitle:"Experiência",toolsTitle:"Softwares e ferramentas",offerTitle:"O que eu entrego",contactEyebrow:"Vamos conversar",contactTitle:"Tem um projeto em mente?",contactText:"Vamos conversar.",backTop:"Voltar ao topo ↑",more:"Ver mais",videos:"vídeos",video:"Vídeo",behance:"Ver no Behance ↗",waMsg:"Oi, Juliana! Vi seu portfólio e quero conversar sobre um projeto."},
-  en:{role:"video editor • motion designer",navWork:"Work",navAbout:"About",navContact:"Contact",heroEyebrow:"Video editor & motion designer · Remote",heroTitle:"Edits that hook. <em>Creatives that sell.</em>",heroText:"Ads, UGC, Reels, brand films and online courses, with 6+ years in direct-response marketing and 30+ ads edited per launch.",ctaWork:"View my work",ctaTalk:"Message me on WhatsApp",workEyebrow:"Portfolio",workTitle:"Portfolio",aboutEyebrow:"About",aboutLead:"Degrees in Film & Audiovisual and in Graphic Design. Editing since 2016.",about1:"I spent years inside Brazil's biggest info-product launches, editing ads, pre-launch content and sales videos for O Novo Mercado and experts like Ícaro de Carvalho, Pedro Sobral and Camile Just.",about2:"Today I edit online courses at Asimov Academy and create content for brands and agencies, from Reels to institutional films, including work broadcast on TV Globo, Brazil's largest TV network.",about3:"I use AI tools throughout my process to deliver fast and at volume, without losing the pacing, story and unique identity of each brand.",stat1:"years editing professionally",stat2:"ads per launch",stat3:"degrees: Film and Design",stat4:"work aired on TV Globo",xpTitle:"Experience",toolsTitle:"Software & tools",offerTitle:"What I offer",contactEyebrow:"Let's talk",contactTitle:"Have a project in mind?",contactText:"Let's talk.",backTop:"Back to top ↑",more:"See more",videos:"videos",video:"Video",behance:"View on Behance ↗",waMsg:"Hi Juliana! I saw your portfolio and would like to talk about a project."}
+  pt:{role:"editora de vídeo • motion designer",navWork:"Trabalhos",navAbout:"Sobre",navContact:"Contato",heroEyebrow:"Editora de vídeo e motion designer · Remoto",heroTitle:"Edição que prende. <em>Criativos que vendem.</em>",heroText:"Anúncios, UGC, Reels, institucionais e cursos online, com mais de 6 anos no marketing de resposta direta e mais de 30 anúncios editados por lançamento.",ctaWork:"Ver trabalhos",ctaTalk:"Falar no WhatsApp",ctaMail:"Enviar e-mail",workEyebrow:"Portfólio",workTitle:"Portfólio",aboutEyebrow:"Sobre",aboutLead:"Formada em Cinema e Audiovisual e em Design Gráfico, edito desde 2016.",about1:"Passei pelos maiores lançamentos de infoprodutos do país, editando anúncios, CPLs e vídeos de vendas para O Novo Mercado e especialistas como Ícaro de Carvalho, Pedro Sobral e Camile Just.",about2:"Também edito cursos online, como os da Asimov Academy, e conteúdos para marcas e agências, de Reels a propostas institucionais, com trabalhos exibidos inclusive na TV Globo.",about3:"Uso ferramentas de IA ao longo do processo visando entregar com agilidade e volume, mas sem abrir mão do ritmo, narrativa e identidade única de cada marca.",stat1:"anos editando",stat2:"anúncios por lançamento",stat3:"graduações: Cinema e Design",stat4:"trabalho exibido na Globo",xpTitle:"Experiência",toolsTitle:"Softwares e ferramentas",offerTitle:"O que eu entrego",contactEyebrow:"Vamos conversar",contactTitle:"Tem um projeto em mente?",contactText:"Vamos conversar.",backTop:"Voltar ao topo ↑",more:"Ver mais",videos:"vídeos",video:"Vídeo",behance:"Ver no Behance ↗",waMsg:"Oi, Juliana! Vi seu portfólio e quero conversar sobre um projeto."},
+  en:{role:"video editor • motion designer",navWork:"Work",navAbout:"About",navContact:"Contact",heroEyebrow:"Video editor & motion designer · Remote",heroTitle:"Edits that hook. <em>Creatives that sell.</em>",heroText:"Ads, UGC, Reels, brand films and online courses, with 6+ years in direct-response marketing and 30+ ads edited per launch.",ctaWork:"View my work",ctaTalk:"Message me on WhatsApp",ctaMail:"Send an email",workEyebrow:"Portfolio",workTitle:"Portfolio",aboutEyebrow:"About",aboutLead:"Degrees in Film & Audiovisual and in Graphic Design. Editing since 2016.",about1:"I spent years inside Brazil's biggest info-product launches, editing ads, pre-launch content and sales videos for O Novo Mercado and experts like Ícaro de Carvalho, Pedro Sobral and Camile Just.",about2:"I also edit online courses, such as Asimov Academy's, and create content for brands and agencies, from Reels to institutional films, including work broadcast on TV Globo, Brazil's largest TV network.",about3:"I use AI tools throughout my process to deliver fast and at volume, without losing the pacing, story and unique identity of each brand.",stat1:"years editing",stat2:"ads per launch",stat3:"degrees: Film and Design",stat4:"work aired on TV Globo",xpTitle:"Experience",toolsTitle:"Software & tools",offerTitle:"What I offer",contactEyebrow:"Let's talk",contactTitle:"Have a project in mind?",contactText:"Let's talk.",backTop:"Back to top ↑",more:"See more",videos:"videos",video:"Video",behance:"View on Behance ↗",waMsg:"Hi Juliana! I saw your portfolio and would like to talk about a project."}
 };
 /* ===== fim da área de edição ===== */
 
@@ -469,7 +475,7 @@ function renderFilters(){
 let expanded = false;
 function cardHTML(p, i){ return `
     <button class="card" type="button" data-i="${i}" aria-label="${pick(p.title) + ", " + p.client}">
-      <div class="thumb"${p.pv?` data-pv="${p.pv}"`:""}><img src="${CDN+p.img}" alt="" loading="lazy"><span class="play"></span>${p.vids.length>1?`<span class="count">${p.vids.length} ${T[lang].videos}</span>`:""}</div>
+      <div class="thumb"${p.pv?` data-pv="${p.pv}"`:""}><img src="capas/${p.img}" onerror="this.onerror=null;this.src='${CDN+p.img}'" alt="" loading="lazy"><span class="play"></span>${p.vids.length>1?`<span class="count">${p.vids.length} ${T[lang].videos}</span>`:""}</div>
       <span class="tag">${CATS[p.cat][lang]}</span>
       <h3>${pick(p.title)}</h3>
       <span class="client">${p.client}</span>
@@ -577,6 +583,12 @@ function reveal(){
 const hero = $(".hero"), head = $("header"); let ticking = false;
 const setHH = () => document.documentElement.style.setProperty("--hh", head.offsetHeight + "px"); setHH(); addEventListener("resize", setHH);
 addEventListener("scroll", () => { vis(); if (ticking) return; ticking = true; requestAnimationFrame(() => { head.classList.toggle("scrolled", scrollY > 8); if (!RM) { const p = Math.min(1, scrollY / hero.offsetHeight); hero.style.transform = `translateY(${p * -30}px) scale(${1 - p * 0.05})`; hero.style.opacity = 1 - p * 0.65; } ticking = false; }); }, {passive: true});
+/* Idioma: ?lang=en ou ?lang=pt no link; sem isso, segue o idioma do navegador */
+const qLang = new URLSearchParams(location.search).get("lang");
+lang = (qLang === "en" || qLang === "pt") ? qLang : ((navigator.languages && navigator.languages[0]) || navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+function setLangUrl(){ try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch(e){} }
+$("#btn-pt").addEventListener("click", setLangUrl);
+$("#btn-en").addEventListener("click", setLangUrl);
 renderStatic();
 </script>
 
