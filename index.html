@@ -621,7 +621,7 @@ $("#grid").addEventListener("click", e => { const c = e.target.closest(".card");
 $("#more-btn").addEventListener("click", expandGrid);
 $("#p-close").addEventListener("click", closePlayer);
 $("#player").addEventListener("click", e => { if (e.target.id === "player") closePlayer(); });
-$("#player").addEventListener("close", () => { if (!$("#player").open) $("#p-track").innerHTML = ""; try { if (projFromHash() >= 0) history.replaceState(null, "", location.pathname + location.search); } catch(e){} });
+$("#player").addEventListener("close", () => { if (!$("#player").open) $("#p-track").innerHTML = ""; try { if (!$("#player").open && projFromHash() >= 0) history.replaceState(null, "", location.pathname + location.search); } catch(e){} });
 $("#btn-pt").addEventListener("click", () => { lang = "pt"; renderStatic(); });
 $("#btn-en").addEventListener("click", () => { lang = "en"; renderStatic(); });
 document.documentElement.classList.add("js");
@@ -649,7 +649,7 @@ $("#btn-pt").addEventListener("click", setLangUrl);
 $("#btn-en").addEventListener("click", setLangUrl);
 renderStatic();
 /* Link direto para um trabalho: jugvieira.vercel.app/#nome-do-projeto (ou /en#nome-do-projeto) */
-function openFromHash(){ const di = projFromHash(); if (di < 0 || $("#player").open) return; const t = $("#trabalhos"); if (t) t.scrollIntoView(); openPlayer(di); }
+function openFromHash(){ const di = projFromHash(); if (di < 0 || ($("#player").open && curP === PROJECTS[di])) return; if ($("#player").open) closePlayer(); const t = $("#trabalhos"); if (t) t.scrollIntoView(); openPlayer(di); }
 openFromHash();
 addEventListener("hashchange", openFromHash);
 </script>
