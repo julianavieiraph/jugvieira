@@ -562,6 +562,7 @@ function go(k){
   const slides = [...$("#p-track").children];
   slides.forEach((s,j) => { s.classList.toggle("active", j===cur); const local = curP.loc && curP.loc[j];
     if (Math.abs(j-cur)<=1 && !s.querySelector("iframe,video")) s.insertAdjacentHTML("afterbegin", local ? `<video src="${VID}full/${local}.mp4" poster="${capa(curP)}.webp" controls playsinline preload="metadata" title="${pick(curP.title)} ${j+1}"></video>` : `<iframe src="${embed(curP.vids[j])}" title="${pick(curP.title)} ${j+1}" allow="autoplay; fullscreen"></iframe>`);
+    const vf = s.querySelector("video:not([data-fb])"); if (vf) { vf.dataset.fb = 1; const pp = curP, jj = j; const fb = () => { if (!pp.vids[jj] || !vf.isConnected) return; vf.outerHTML = `<iframe src="${embed(pp.vids[jj])}" title="${pick(pp.title)} ${jj+1}" allow="autoplay; fullscreen"></iframe>`; }; vf.addEventListener("error", fb); if (vf.error) fb(); }
     const v = s.querySelector("video"); if (v) { if (j===cur) v.play().catch(()=>{}); else v.pause(); } });
   const s = slides[cur]; if (!s) return;
   $("#p-track").style.transform = `translateX(${$("#p-stage").clientWidth/2 - (s.offsetLeft + s.offsetWidth/2)}px)`;
