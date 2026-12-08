@@ -578,8 +578,11 @@ function openPlayer(i){
   $("#p-dots").innerHTML = p.vids.length>1 ? p.vids.map((_,j) => `<button type="button" data-k="${j}" aria-label="${T[lang].video} ${j+1}"></button>`).join("") : "";
   $("#p-foot").innerHTML = `<a href="${BE+p.url}" target="_blank" rel="noopener">${T[lang].behance}</a>`;
   $("#player").showModal();
+  try { if (location.protocol !== "file:") history.replaceState(null, "", location.pathname + location.search + "#" + slug(p)); } catch(e){}
   requestAnimationFrame(() => go(0));
 }
+const slug = p => p.url.split("/")[1].toLowerCase();
+const projFromHash = () => { const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); return h ? PROJECTS.findIndex(q => slug(q) === h) : -1; };
 function closePlayer(){ $("#p-track").innerHTML = ""; $("#player").close(); }
 $("#p-track").addEventListener("click", e => { const b = e.target.closest(".hit"); if (b) go(+b.dataset.k); });
 $("#p-dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.k); });
@@ -617,7 +620,7 @@ $("#grid").addEventListener("click", e => { const c = e.target.closest(".card");
 $("#more-btn").addEventListener("click", expandGrid);
 $("#p-close").addEventListener("click", closePlayer);
 $("#player").addEventListener("click", e => { if (e.target.id === "player") closePlayer(); });
-$("#player").addEventListener("close", () => { if (!$("#player").open) $("#p-track").innerHTML = ""; });
+$("#player").addEventListener("close", () => { if (!$("#player").open) $("#p-track").innerHTML = ""; try { if (projFromHash() >= 0) history.replaceState(null, "", location.pathname + location.search); } catch(e){} });
 $("#btn-pt").addEventListener("click", () => { lang = "pt"; renderStatic(); });
 $("#btn-en").addEventListener("click", () => { lang = "en"; renderStatic(); });
 document.documentElement.classList.add("js");
@@ -644,6 +647,10 @@ function setLangUrl(){ try { if (location.protocol === "file:") return; history.
 $("#btn-pt").addEventListener("click", setLangUrl);
 $("#btn-en").addEventListener("click", setLangUrl);
 renderStatic();
+/* Link direto para um trabalho: jugvieira.vercel.app/#nome-do-projeto (ou /en#nome-do-projeto) */
+function openFromHash(){ const di = projFromHash(); if (di < 0 || $("#player").open) return; const t = $("#trabalhos"); if (t) t.scrollIntoView(); openPlayer(di); }
+openFromHash();
+addEventListener("hashchange", openFromHash);
 </script>
 
 
